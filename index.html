@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="AGNI - Military-Grade Women's Safety System">
+  <meta name="keywords" content="women safety, acid attack prevention, emergency alert, AI threat detection">
+  
+  <!-- PWA Meta Tags -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AGNI">
+  
+  <title>AGNI - Military Safety System</title>
+  
+  <!-- Google Fonts - Military Style -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <style>
+    /* MILITARY/TACTICAL THEME - PURE BLACK BASE */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --pure-black: #000000;
+      --neon-red: #ff0000;
+      --electric-blue: #00d4ff;
+      --radar-green: #00ff00;
+      --warning-yellow: #ffff00;
+      --danger-orange: #ff6600;
+    }
+
+    body {
+      font-family: 'Orbitron', 'Rajdhani', monospace;
+      background: var(--pure-black);
+      color: var(--electric-blue);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html, body, #root {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* MILITARY FONT STYLING */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* RADAR ANIMATIONS */
+    @keyframes radar-sweep {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes radar-pulse {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.5);
+        opacity: 0.3;
+      }
+      100% {
+        transform: scale(2);
+        opacity: 0;
+      }
+    }
+
+    @keyframes radar-glow {
+      0%, 100% {
+        box-shadow: 0 0 20px var(--radar-green), 0 0 40px var(--radar-green);
+      }
+      50% {
+        box-shadow: 0 0 40px var(--radar-green), 0 0 80px var(--radar-green), 0 0 120px var(--radar-green);
+      }
+    }
+
+    .radar-sweep {
+      animation: radar-sweep 4s linear infinite;
+    }
+
+    .radar-pulse {
+      animation: radar-pulse 2s ease-out infinite;
+    }
+
+    .radar-glow {
+      animation: radar-glow 2s ease-in-out infinite;
+    }
+
+    /* SHIELD ANIMATIONS */
+    @keyframes shield-pulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+      }
+    }
+
+    @keyframes shield-danger {
+      0%, 100% {
+        box-shadow: 0 0 30px var(--neon-red), 0 0 60px var(--neon-red);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 60px var(--neon-red), 0 0 120px var(--neon-red), 0 0 180px var(--neon-red);
+        transform: scale(1.15);
+      }
+    }
+
+    .shield-pulse {
+      animation: shield-pulse 2s ease-in-out infinite;
+    }
+
+    .shield-danger {
+      animation: shield-danger 0.5s ease-in-out infinite;
+    }
+
+    /* SCREEN FLASH FOR LEVEL 3 */
+    @keyframes screen-flash {
+      0%, 100% {
+        background-color: rgba(255, 0, 0, 0);
+      }
+      50% {
+        background-color: rgba(255, 0, 0, 0.3);
+      }
+    }
+
+    .screen-flash {
+      animation: screen-flash 0.5s ease-in-out infinite;
+    }
+
+    /* THREAT LEVEL BAR ANIMATIONS */
+    @keyframes level-rise {
+      0% {
+        height: 0%;
+        opacity: 0;
+      }
+      100% {
+        height: 100%;
+        opacity: 1;
+      }
+    }
+
+    .level-rise {
+      animation: level-rise 0.8s ease-out forwards;
+    }
+
+    /* TERMINAL SCROLLING TEXT */
+    @keyframes terminal-scroll {
+      0% {
+        transform: translateY(0);
+      }
+      100% {
+        transform: translateY(-100%);
+      }
+    }
+
+    .terminal-scroll {
+      animation: terminal-scroll 20s linear infinite;
+    }
+
+    /* SOS BUTTON PULSE */
+    @keyframes sos-pulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 40px var(--neon-red), 0 0 80px var(--neon-red);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 60px var(--neon-red), 0 0 120px var(--neon-red), 0 0 180px var(--neon-red);
+      }
+    }
+
+    .sos-pulse {
+      animation: sos-pulse 1.5s ease-in-out infinite;
+    }
+
+    /* HOLD PROGRESS RING */
+    @keyframes progress-ring {
+      0% {
+        stroke-dashoffset: 283;
+      }
+      100% {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .progress-ring {
+      animation: progress-ring 2s linear forwards;
+    }
+
+    /* BOB AI SPEAKING ANIMATION */
+    @keyframes bob-speak {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.1);
+      }
+    }
+
+    .bob-speak {
+      animation: bob-speak 0.5s ease-in-out infinite;
+    }
+
+    /* NEON GLOW EFFECTS */
+    .neon-red {
+      color: var(--neon-red);
+      text-shadow: 0 0 10px var(--neon-red), 0 0 20px var(--neon-red), 0 0 30px var(--neon-red);
+    }
+
+    .neon-blue {
+      color: var(--electric-blue);
+      text-shadow: 0 0 10px var(--electric-blue), 0 0 20px var(--electric-blue), 0 0 30px var(--electric-blue);
+    }
+
+    .neon-green {
+      color: var(--radar-green);
+      text-shadow: 0 0 10px var(--radar-green), 0 0 20px var(--radar-green);
+    }
+
+    /* EVIDENCE CAPTURE FLASH */
+    @keyframes capture-flash {
+      0%, 100% {
+        opacity: 0;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+
+    .capture-flash {
+      animation: capture-flash 0.3s ease-in-out;
+    }
+
+    /* GLITCH EFFECT FOR CRITICAL ALERTS */
+    @keyframes glitch {
+      0% {
+        transform: translate(0);
+      }
+      20% {
+        transform: translate(-2px, 2px);
+      }
+      40% {
+        transform: translate(-2px, -2px);
+      }
+      60% {
+        transform: translate(2px, 2px);
+      }
+      80% {
+        transform: translate(2px, -2px);
+      }
+      100% {
+        transform: translate(0);
+      }
+    }
+
+    .glitch {
+      animation: glitch 0.3s ease-in-out infinite;
+    }
+
+    /* SCANLINE EFFECT */
+    @keyframes scanline {
+      0% {
+        transform: translateY(-100%);
+      }
+      100% {
+        transform: translateY(100vh);
+      }
+    }
+
+    .scanline {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(transparent, var(--electric-blue), transparent);
+      opacity: 0.3;
+      animation: scanline 4s linear infinite;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* CUSTOM SCROLLBAR */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--pure-black);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--electric-blue);
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--neon-red);
+    }
+
+    /* NO TEXT SELECTION */
+    .no-select {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    /* CAMERA FEED BORDER */
+    .camera-feed {
+      border: 2px solid var(--electric-blue);
+      box-shadow: 0 0 20px var(--electric-blue);
+    }
+
+    /* EVIDENCE TIMESTAMP */
+    .evidence-timestamp {
+      font-family: 'Courier New', monospace;
+      color: var(--warning-yellow);
+      text-shadow: 0 0 5px var(--warning-yellow);
+    }
+
+    /* DEMO BUTTON STYLES */
+    .demo-btn {
+      font-size: 10px;
+      padding: 4px 8px;
+      background: rgba(0, 212, 255, 0.1);
+      border: 1px solid var(--electric-blue);
+      color: var(--electric-blue);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .demo-btn:hover {
+      background: rgba(0, 212, 255, 0.3);
+      box-shadow: 0 0 10px var(--electric-blue);
+    }
+
+    /* LOADING SPINNER */
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .spinner {
+      animation: spin 1s linear infinite;
+    }
+
+    /* FADE IN ANIMATION */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    /* MILITARY GRID BACKGROUND */
+    .military-grid {
+      background-image: 
+        linear-gradient(rgba(0, 212, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.05) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* COUNTDOWN NUMBERS */
+    @keyframes countdown-scale {
+      0% {
+        transform: scale(0.5);
+        opacity: 0;
+      }
+      50% {
+        transform: scale(1.2);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .countdown-scale {
+      animation: countdown-scale 0.5s ease-out;
+    }
+  </style>
+</head>
+<body>
+  <!-- Scanline Effect -->
+  <div class="scanline"></div>
+  
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
